@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<h1>Study Resource Dashboard</h1>
+
+<h2>Welcome, {{ session["name"] }}</h2>
+
+<a href="/upload_resource">Upload Resource</a>
+<a href="/my_resources">My Resources</a>
+<a href="/admin">Admin Panel</a>
+<a href="/logout">Logout</a>
+<form method="GET" action="/dashboard">
+    <input type="text" name="search" placeholder="Search by subject or keyword">
+    <button type="submit">Search</button>
+</form>
+<hr>
+
+<h2>All Resources</h2>
+
+{% for resource in resources %}
+
+<div>
+
+    <h3>{{ resource["title"] }}</h3>
+
+    <p><b>Subject:</b> {{ resource["subject"] }}</p>
+
+    <p>{{ resource["description"] }}</p>
+
+    {% if resource["file"] %}
+        <a href="/static/uploads/{{ resource['file'] }}" target="_blank">
+            Open PDF
+        </a>
+    {% endif %}
+
+    {% if resource["link"] %}
+        <a href="{{ resource['link'] }}" target="_blank">
+            Open Link
+        </a>
+    {% endif %}
+
+</div>
+
+<hr>
+
+{% endfor %}
+
+</body>
+</html>

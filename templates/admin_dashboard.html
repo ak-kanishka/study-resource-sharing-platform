@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Panel</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<h1>Admin Dashboard</h1>
+
+<h2>All Resources</h2>
+
+{% for resource in resources %}
+
+<div>
+
+    <h3>{{ resource["title"] }}</h3>
+
+    <p>{{ resource["subject"] }}</p>
+
+    <p>{{ resource["description"] }}</p>
+
+    <a href="/delete_resource/{{ resource['id'] }}">
+        Delete Resource
+    </a>
+
+</div>
+
+<hr>
+
+{% endfor %}
+
+</body>
+</html>
